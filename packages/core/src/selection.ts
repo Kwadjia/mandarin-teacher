@@ -83,14 +83,47 @@ export interface PriorityWeights {
   personal: number;
   /** Words that already have sentences we can drill them with. */
   coverage: number;
+  /** Words whose arrival makes whole sentences understandable. */
+  unlock: number;
 }
 
+/**
+ * `unlock` outweighs everything else, and the log is why. Personal vocabulary used to
+ * lead: 健身, 游戏 and 电脑 were introduced before 我, 是 and 不. With no glue words
+ * there were no sentences made of known words to drill them in — 35 of the first 132
+ * listening reps were fully comprehensible, and the miss rate went 37% → 60% → 82% as
+ * a sentence carried zero, one, two unmet words. A noun is only learnable by ear once
+ * the words around it are.
+ */
 export const DEFAULT_WEIGHTS: PriorityWeights = {
   hsk: 1.0,
   frequency: 0.6,
   personal: 1.4,
   coverage: 0.8,
+  unlock: 3.0,
 };
+
+/**
+ * For each not-yet-introduced concept, how many sentences it is the *last* missing
+ * word of — the sentences that become fully comprehensible the moment it is learned.
+ */
+export function unlockCounts(
+  utterances: UtteranceRef[],
+  introduced: ReadonlySet<number>,
+): Map<number, number> {
+  const out = new Map<number, number>();
+  for (const u of utterances) {
+    let missing: number | null = null;
+    let count = 0;
+    for (const id of new Set(u.conceptIds)) {
+      if (introduced.has(id)) continue;
+      missing = id;
+      if (++count > 1) break;
+    }
+    if (count === 1 && missing !== null) out.set(missing, (out.get(missing) ?? 0) + 1);
+  }
+  return out;
+}
 
 export interface PriorityInput {
   concepts: Concept[];
@@ -98,6 +131,11 @@ export interface PriorityInput {
   modality: Modality;
   /** conceptId → how many approved utterances contain it. */
   utteranceCount: Map<number, number>;
+  /**
+   * The sentences themselves, for the unlock score. Optional: callers that only need
+   * to count what is left can omit it, and ordering falls back to the other weights.
+   */
+  utterances?: UtteranceRef[];
   /** Grammar prerequisites: conceptId → concept ids that must be met first. */
   prerequisites?: Map<number, number[]>;
   weights?: Partial<PriorityWeights>;
@@ -124,6 +162,13 @@ export function introductionQueue(input: PriorityInput, limit = 20): ScoredConce
 
   const maxFreq = Math.max(1, ...input.concepts.map((c) => c.freqRank ?? 0));
 
+  // Relative to the best unlocker on offer, so the signal keeps its strength whether
+  // the top word opens eight sentences or one.
+  const unlocks = input.utterances ? unlockCounts(input.utterances, introduced) : new Map<number, number>();
+  const candidateIds = new Set(input.concepts.map((c) => c.id));
+  let maxUnlock = 0;
+  for (const [id, n] of unlocks) if (candidateIds.has(id) && n > maxUnlock) maxUnlock = n;
+
   const scored: ScoredConcept[] = [];
   for (const concept of input.concepts) {
     if (introduced.has(concept.id)) continue;
@@ -144,9 +189,14 @@ export function introductionQueue(input: PriorityInput, limit = 20): ScoredConce
     const personal = concept.source === 'personal' ? 1 : concept.source === 'emergent' ? 0.9 : 0;
     // Beyond the gate, more sentences is still better — it means less repetition.
     const coverage = Math.min(1, n / 4);
+    const unlock = maxUnlock > 0 ? (unlocks.get(concept.id) ?? 0) / maxUnlock : 0;
 
     const score =
-      w.hsk * hsk + w.frequency * frequency + w.personal * personal + w.coverage * coverage;
+      w.hsk * hsk +
+      w.frequency * frequency +
+      w.personal * personal +
+      w.coverage * coverage +
+      w.unlock * unlock;
 
     scored.push({ concept, score: blockedBy.length ? score - 100 : score, blockedBy });
   }

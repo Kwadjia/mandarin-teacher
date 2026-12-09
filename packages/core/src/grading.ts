@@ -128,3 +128,60 @@ export function gradeDictation(o: DictationOutcome): Grade {
   if (nearly >= 0.8) return 'hard'; // segmentals fine, tones shaky
   return 'again';
 }
+
+export interface MissInput {
+  /** The word the rep was scheduled for. */
+  targetId: number;
+  /** Every concept in the sentence that was played. */
+  sentenceConceptIds: number[];
+  /** The words the learner says they lost, chosen after the reveal. */
+  missedIds: number[];
+  /** Concepts with a card in this modality — the only ones a grade can land on. */
+  introducedIds: ReadonlySet<number>;
+}
+
+export interface MissAttribution {
+  /** Grades to apply, target included. */
+  grades: Map<number, Grade>;
+  /** Missed words that were never introduced: the sentence's fault, not the learner's. */
+  unmetMissed: number[];
+  /** False when nothing was picked, and the miss falls on the target as it always did. */
+  attributed: boolean;
+}
+
+/**
+ * A missed sentence, charged to the words that were actually lost.
+ *
+ * Listen & Commit asks about a whole sentence and used to grade one word. The log shows
+ * what that did: 车 failed six sentence reps while being picked correctly out of four
+ * options, and most cards ended up at near-maximum difficulty for sentences that
+ * contained words never taught. The schedule was measuring the corpus, not the learner.
+ *
+ *   picked words with a card   → `again`. That is the word that needs to come back.
+ *   picked words with no card  → nothing. An unmet word cannot be forgotten.
+ *   target, not picked         → `hard`. It was caught, inside a sentence that was not;
+ *                                the card moves on a little rather than being buried.
+ *   nothing picked             → `again` on the target, exactly as before.
+ *
+ * The choice is made after the reveal, so it is self-report with hindsight (§2.9) —
+ * which is why an unpicked target is capped at `hard` and can never earn `good`. The
+ * commitment that the sentence was missed was still made before anything was shown.
+ */
+export function attributeMiss(i: MissInput): MissAttribution {
+  const inSentence = new Set(i.sentenceConceptIds);
+  const missed = [...new Set(i.missedIds)].filter((id) => inSentence.has(id) || id === i.targetId);
+
+  const grades = new Map<number, Grade>();
+  if (missed.length === 0) {
+    grades.set(i.targetId, 'again');
+    return { grades, unmetMissed: [], attributed: false };
+  }
+
+  const unmetMissed: number[] = [];
+  for (const id of missed) {
+    if (id === i.targetId || i.introducedIds.has(id)) grades.set(id, 'again');
+    else unmetMissed.push(id);
+  }
+  if (!grades.has(i.targetId)) grades.set(i.targetId, 'hard');
+  return { grades, unmetMissed, attributed: true };
+}

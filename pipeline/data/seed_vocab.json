@@ -1979,1171 +1979,1366 @@
       "headword": "环境",
       "pinyin": "huánjìng",
       "gloss_en": "environment, surroundings",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "環境"
     },
     {
       "headword": "习惯",
       "pinyin": "xíguàn",
       "gloss_en": "habit; to be used to",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "習慣"
     },
     {
       "headword": "打算",
       "pinyin": "dǎsuàn",
       "gloss_en": "to plan to",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "打算"
     },
     {
       "headword": "决定",
       "pinyin": "juédìng",
       "gloss_en": "to decide",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "決定"
     },
     {
       "headword": "同意",
       "pinyin": "tóngyì",
       "gloss_en": "to agree",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "同意"
     },
     {
       "headword": "关系",
       "pinyin": "guānxi",
       "gloss_en": "relationship",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "關係"
     },
     {
       "headword": "办公室",
       "pinyin": "bàngōngshì",
       "gloss_en": "office",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "辦公室"
     },
     {
       "headword": "会议",
       "pinyin": "huìyì",
       "gloss_en": "meeting",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "會議"
     },
     {
       "headword": "机会",
       "pinyin": "jīhuì",
       "gloss_en": "opportunity",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "機會"
     },
     {
       "headword": "选择",
       "pinyin": "xuǎnzé",
       "gloss_en": "to choose",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "選擇"
     },
     {
       "headword": "客人",
       "pinyin": "kèrén",
       "gloss_en": "guest",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "客人"
     },
     {
       "headword": "邻居",
       "pinyin": "línjū",
       "gloss_en": "neighbour",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "鄰居"
     },
     {
       "headword": "银行",
       "pinyin": "yínháng",
       "gloss_en": "bank",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "銀行"
     },
     {
       "headword": "机场",
       "pinyin": "jīchǎng",
       "gloss_en": "airport",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "機場"
     },
     {
       "headword": "地铁",
       "pinyin": "dìtiě",
       "gloss_en": "subway",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "地鐵"
     },
     {
       "headword": "自行车",
       "pinyin": "zìxíngchē",
       "gloss_en": "bicycle",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "腳踏車"
     },
     {
       "headword": "楼",
       "pinyin": "lóu",
       "gloss_en": "floor, building",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "樓"
     },
     {
       "headword": "地图",
       "pinyin": "dìtú",
       "gloss_en": "map",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "地圖"
     },
     {
       "headword": "空调",
       "pinyin": "kōngtiáo",
       "gloss_en": "air conditioning",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "空調"
     },
     {
       "headword": "冰箱",
       "pinyin": "bīngxiāng",
       "gloss_en": "refrigerator",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "冰箱"
     },
     {
       "headword": "洗手间",
       "pinyin": "xǐshǒujiān",
       "gloss_en": "bathroom",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "洗手間"
     },
     {
       "headword": "客厅",
       "pinyin": "kètīng",
       "gloss_en": "living room",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "客廳"
     },
     {
       "headword": "鞋",
       "pinyin": "xié",
       "gloss_en": "shoes",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "鞋"
     },
     {
       "headword": "帽子",
       "pinyin": "màozi",
       "gloss_en": "hat",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "帽子"
     },
     {
       "headword": "眼镜",
       "pinyin": "yǎnjìng",
       "gloss_en": "glasses",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "眼鏡"
     },
     {
       "headword": "照片",
       "pinyin": "zhàopiàn",
       "gloss_en": "photograph",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "照片"
     },
     {
       "headword": "礼物",
       "pinyin": "lǐwù",
       "gloss_en": "gift",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "禮物"
     },
     {
       "headword": "蛋糕",
       "pinyin": "dàngāo",
       "gloss_en": "cake",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "蛋糕"
     },
     {
       "headword": "果汁",
       "pinyin": "guǒzhī",
       "gloss_en": "juice",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "果汁"
     },
     {
       "headword": "西瓜",
       "pinyin": "xīguā",
       "gloss_en": "watermelon",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "西瓜"
     },
     {
       "headword": "甜",
       "pinyin": "tián",
       "gloss_en": "sweet",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "甜"
     },
     {
       "headword": "渴",
       "pinyin": "kě",
       "gloss_en": "thirsty",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "渴"
     },
     {
       "headword": "胖",
       "pinyin": "pàng",
       "gloss_en": "fat, chubby",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "胖"
     },
     {
       "headword": "年轻",
       "pinyin": "niánqīng",
       "gloss_en": "young",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "年輕"
     },
     {
       "headword": "聪明",
       "pinyin": "cōngming",
       "gloss_en": "clever",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "聰明"
     },
     {
       "headword": "认真",
       "pinyin": "rènzhēn",
       "gloss_en": "conscientious, serious",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "認真"
     },
     {
       "headword": "简单",
       "pinyin": "jiǎndān",
       "gloss_en": "simple",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "簡單"
     },
     {
       "headword": "奇怪",
       "pinyin": "qíguài",
       "gloss_en": "strange",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "奇怪"
     },
     {
       "headword": "着急",
       "pinyin": "zháojí",
       "gloss_en": "anxious, in a hurry",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "著急"
     },
     {
       "headword": "担心",
       "pinyin": "dānxīn",
       "gloss_en": "to worry",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "擔心"
     },
     {
       "headword": "害怕",
       "pinyin": "hàipà",
       "gloss_en": "to be afraid",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "害怕"
     },
     {
       "headword": "生气",
       "pinyin": "shēngqì",
       "gloss_en": "angry",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "生氣"
     },
     {
       "headword": "难过",
       "pinyin": "nánguò",
       "gloss_en": "sad",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "難過"
     },
     {
       "headword": "满意",
       "pinyin": "mǎnyì",
       "gloss_en": "satisfied",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "滿意"
     },
     {
       "headword": "健康",
       "pinyin": "jiànkāng",
       "gloss_en": "healthy; health",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "健康"
     },
     {
       "headword": "热闹",
       "pinyin": "rènao",
       "gloss_en": "lively, bustling",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "熱鬧"
     },
     {
       "headword": "方便",
       "pinyin": "fāngbiàn",
       "gloss_en": "convenient",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "方便"
     },
     {
       "headword": "清楚",
       "pinyin": "qīngchu",
       "gloss_en": "clear",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "清楚"
     },
     {
       "headword": "特别",
       "pinyin": "tèbié",
       "gloss_en": "especially",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "特別"
     },
     {
       "headword": "一定",
       "pinyin": "yídìng",
       "gloss_en": "certainly, definitely",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "一定"
     },
     {
       "headword": "必须",
       "pinyin": "bìxū",
       "gloss_en": "must",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "必須"
     },
     {
       "headword": "可能",
       "pinyin": "kěnéng",
       "gloss_en": "maybe, possible",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "可能"
     },
     {
       "headword": "当然",
       "pinyin": "dāngrán",
       "gloss_en": "of course",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "當然"
     },
     {
       "headword": "其实",
       "pinyin": "qíshí",
       "gloss_en": "actually",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "其實"
     },
     {
       "headword": "总是",
       "pinyin": "zǒngshì",
       "gloss_en": "always",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "總是"
     },
     {
       "headword": "经常",
       "pinyin": "jīngcháng",
       "gloss_en": "often",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "經常"
     },
     {
       "headword": "刚才",
       "pinyin": "gāngcái",
       "gloss_en": "just now",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "剛才"
     },
     {
       "headword": "一直",
       "pinyin": "yìzhí",
       "gloss_en": "continuously, all along",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "一直"
     },
     {
       "headword": "终于",
       "pinyin": "zhōngyú",
       "gloss_en": "finally",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "終於"
     },
     {
       "headword": "然后",
       "pinyin": "ránhòu",
       "gloss_en": "then, afterwards",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "然後"
     },
     {
       "headword": "先",
       "pinyin": "xiān",
       "gloss_en": "first",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "先"
     },
     {
       "headword": "再",
       "pinyin": "zài",
       "gloss_en": "again, then",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "再"
     },
     {
       "headword": "又",
       "pinyin": "yòu",
       "gloss_en": "again (already happened)",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "又"
     },
     {
       "headword": "更",
       "pinyin": "gèng",
       "gloss_en": "even more",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "更"
     },
     {
       "headword": "差不多",
       "pinyin": "chàbuduō",
       "gloss_en": "almost, about the same",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "差不多"
     },
     {
       "headword": "虽然",
       "pinyin": "suīrán",
       "gloss_en": "although",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "雖然"
     },
     {
       "headword": "而且",
       "pinyin": "érqiě",
       "gloss_en": "moreover",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "而且"
     },
     {
       "headword": "其他",
       "pinyin": "qítā",
       "gloss_en": "other",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "其他"
     },
     {
       "headword": "世界",
       "pinyin": "shìjiè",
       "gloss_en": "world",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "世界"
     },
     {
       "headword": "国家",
       "pinyin": "guójiā",
       "gloss_en": "country",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "國家"
     },
     {
       "headword": "城市",
       "pinyin": "chéngshì",
       "gloss_en": "city",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "城市"
     },
     {
       "headword": "文化",
       "pinyin": "wénhuà",
       "gloss_en": "culture",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "文化"
     },
     {
       "headword": "故事",
       "pinyin": "gùshi",
       "gloss_en": "story",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "故事"
     },
     {
       "headword": "新闻",
       "pinyin": "xīnwén",
       "gloss_en": "news",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "新聞"
     },
     {
       "headword": "节目",
       "pinyin": "jiémù",
       "gloss_en": "programme, show",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "節目"
     },
     {
       "headword": "锻炼",
       "pinyin": "duànliàn",
       "gloss_en": "to exercise",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "鍛鍊"
     },
     {
       "headword": "旅游",
       "pinyin": "lǚyóu",
       "gloss_en": "to travel",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "旅遊"
     },
     {
       "headword": "散步",
       "pinyin": "sànbù",
       "gloss_en": "to take a walk",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "散步"
     },
     {
       "headword": "游泳",
       "pinyin": "yóuyǒng",
       "gloss_en": "to swim",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "游泳"
     },
     {
       "headword": "唱歌",
       "pinyin": "chànggē",
       "gloss_en": "to sing",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "唱歌"
     },
     {
       "headword": "打扫",
       "pinyin": "dǎsǎo",
       "gloss_en": "to clean up",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "打掃"
     },
     {
       "headword": "搬",
       "pinyin": "bān",
       "gloss_en": "to move (something)",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "搬"
     },
     {
       "headword": "借",
       "pinyin": "jiè",
       "gloss_en": "to borrow, to lend",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "借"
     },
     {
       "headword": "带",
       "pinyin": "dài",
       "gloss_en": "to bring, to take along",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "帶"
     },
     {
       "headword": "接",
       "pinyin": "jiē",
       "gloss_en": "to pick up, to answer",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "接"
     },
     {
       "headword": "遇到",
       "pinyin": "yùdào",
       "gloss_en": "to run into, to encounter",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "遇到"
     },
     {
       "headword": "发现",
       "pinyin": "fāxiàn",
       "gloss_en": "to discover",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "發現"
     },
     {
       "headword": "忘记",
       "pinyin": "wàngjì",
       "gloss_en": "to forget",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "忘記"
     },
     {
       "headword": "记得",
       "pinyin": "jìde",
       "gloss_en": "to remember",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "記得"
     },
     {
       "headword": "相信",
       "pinyin": "xiāngxìn",
       "gloss_en": "to believe",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "相信"
     },
     {
       "headword": "解决",
       "pinyin": "jiějué",
       "gloss_en": "to solve",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "解決"
     },
     {
       "headword": "完成",
       "pinyin": "wánchéng",
       "gloss_en": "to complete",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "完成"
     },
     {
       "headword": "继续",
       "pinyin": "jìxù",
       "gloss_en": "to continue",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "繼續"
     },
     {
       "headword": "结束",
       "pinyin": "jiéshù",
       "gloss_en": "to end",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "結束"
     },
     {
       "headword": "参加",
       "pinyin": "cānjiā",
       "gloss_en": "to take part in",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "參加"
     },
     {
       "headword": "照顾",
       "pinyin": "zhàogù",
       "gloss_en": "to look after",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "照顧"
     },
     {
       "headword": "教",
       "pinyin": "jiāo",
       "gloss_en": "to teach",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "教"
     },
     {
       "headword": "回答",
       "pinyin": "huídá",
       "gloss_en": "to answer",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "回答"
     },
     {
       "headword": "感觉",
       "pinyin": "gǎnjué",
       "gloss_en": "to feel; feeling",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "感覺"
     },
     {
       "headword": "到",
       "pinyin": "dào",
       "gloss_en": "to arrive; to reach",
-      "hsk": 2
+      "hsk": 2,
+      "headword_trad": "到"
     },
     {
       "headword": "饭",
       "pinyin": "fàn",
       "gloss_en": "rice; a meal",
-      "hsk": 1
+      "hsk": 1,
+      "headword_trad": "飯"
     },
     {
       "headword": "学",
       "pinyin": "xué",
       "gloss_en": "to study, to learn",
-      "hsk": 1
+      "hsk": 1,
+      "headword_trad": "學"
     },
     {
       "headword": "话",
       "pinyin": "huà",
       "gloss_en": "speech, words",
-      "hsk": 2
+      "hsk": 2,
+      "headword_trad": "話"
     },
     {
       "headword": "位",
       "pinyin": "wèi",
       "gloss_en": "(polite measure word for people)",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "位"
     },
     {
       "headword": "种",
       "pinyin": "zhǒng",
       "gloss_en": "kind, sort",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "種"
     },
     {
       "headword": "条",
       "pinyin": "tiáo",
       "gloss_en": "(measure word for long things)",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "條"
     },
     {
       "headword": "双",
       "pinyin": "shuāng",
       "gloss_en": "pair",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "雙"
     },
     {
       "headword": "边",
       "pinyin": "biān",
       "gloss_en": "side",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "邊"
     },
     {
       "headword": "旁边",
       "pinyin": "pángbiān",
       "gloss_en": "beside, next to",
-      "hsk": 2
+      "hsk": 2,
+      "headword_trad": "旁邊"
     },
     {
       "headword": "中间",
       "pinyin": "zhōngjiān",
       "gloss_en": "middle, between",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "中間"
     },
     {
       "headword": "对面",
       "pinyin": "duìmiàn",
       "gloss_en": "opposite",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "對面"
     },
     {
       "headword": "附近",
       "pinyin": "fùjìn",
       "gloss_en": "nearby",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "附近"
     },
     {
       "headword": "远",
       "pinyin": "yuǎn",
       "gloss_en": "far",
-      "hsk": 2
+      "hsk": 2,
+      "headword_trad": "遠"
     },
     {
       "headword": "近",
       "pinyin": "jìn",
       "gloss_en": "near",
-      "hsk": 2
+      "hsk": 2,
+      "headword_trad": "近"
     },
     {
       "headword": "北方",
       "pinyin": "běifāng",
       "gloss_en": "the north",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "北方"
     },
     {
       "headword": "南",
       "pinyin": "nán",
       "gloss_en": "south",
-      "hsk": 1
+      "hsk": 1,
+      "headword_trad": "南"
     },
     {
       "headword": "东",
       "pinyin": "dōng",
       "gloss_en": "east",
-      "hsk": 1
+      "hsk": 1,
+      "headword_trad": "東"
     },
     {
       "headword": "西",
       "pinyin": "xī",
       "gloss_en": "west",
-      "hsk": 1
+      "hsk": 1,
+      "headword_trad": "西"
     },
     {
       "headword": "春",
       "pinyin": "chūn",
       "gloss_en": "spring",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "春"
     },
     {
       "headword": "夏",
       "pinyin": "xià",
       "gloss_en": "summer",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "夏"
     },
     {
       "headword": "秋",
       "pinyin": "qiū",
       "gloss_en": "autumn",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "秋"
     },
     {
       "headword": "冬",
       "pinyin": "dōng",
       "gloss_en": "winter",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "冬"
     },
     {
       "headword": "季节",
       "pinyin": "jìjié",
       "gloss_en": "season",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "季節"
     },
     {
       "headword": "刮风",
       "pinyin": "guāfēng",
       "gloss_en": "to be windy",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "颳風"
     },
     {
       "headword": "下雪",
       "pinyin": "xiàxuě",
       "gloss_en": "to snow",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "下雪"
     },
     {
       "headword": "阴",
       "pinyin": "yīn",
       "gloss_en": "overcast",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "陰"
     },
     {
       "headword": "晴",
       "pinyin": "qíng",
       "gloss_en": "clear, sunny",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "晴"
     },
     {
       "headword": "河",
       "pinyin": "hé",
       "gloss_en": "river",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "河"
     },
     {
       "headword": "山",
       "pinyin": "shān",
       "gloss_en": "mountain",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "山"
     },
     {
       "headword": "树",
       "pinyin": "shù",
       "gloss_en": "tree",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "樹"
     },
     {
       "headword": "花",
       "pinyin": "huā",
       "gloss_en": "flower; to spend",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "花"
     },
     {
       "headword": "草",
       "pinyin": "cǎo",
       "gloss_en": "grass",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "草"
     },
     {
       "headword": "动物",
       "pinyin": "dòngwù",
       "gloss_en": "animal",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "動物"
     },
     {
       "headword": "猫",
       "pinyin": "māo",
       "gloss_en": "cat",
-      "hsk": 1
+      "hsk": 1,
+      "headword_trad": "貓"
     },
     {
       "headword": "鸟",
       "pinyin": "niǎo",
       "gloss_en": "bird",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "鳥"
     },
     {
       "headword": "声音",
       "pinyin": "shēngyīn",
       "gloss_en": "sound, voice",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "聲音"
     },
     {
       "headword": "颜色",
       "pinyin": "yánsè",
       "gloss_en": "colour",
-      "hsk": 2
+      "hsk": 2,
+      "headword_trad": "顏色"
     },
     {
       "headword": "红",
       "pinyin": "hóng",
       "gloss_en": "red",
-      "hsk": 2
+      "hsk": 2,
+      "headword_trad": "紅"
     },
     {
       "headword": "白",
       "pinyin": "bái",
       "gloss_en": "white",
-      "hsk": 1
+      "hsk": 1,
+      "headword_trad": "白"
     },
     {
       "headword": "黑",
       "pinyin": "hēi",
       "gloss_en": "black",
-      "hsk": 2
+      "hsk": 2,
+      "headword_trad": "黑"
     },
     {
       "headword": "蓝",
       "pinyin": "lán",
       "gloss_en": "blue",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "藍"
     },
     {
       "headword": "绿",
       "pinyin": "lǜ",
       "gloss_en": "green",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "綠"
     },
     {
       "headword": "重",
       "pinyin": "zhòng",
       "gloss_en": "heavy",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "重"
     },
     {
       "headword": "轻",
       "pinyin": "qīng",
       "gloss_en": "light (in weight)",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "輕"
     },
     {
       "headword": "满",
       "pinyin": "mǎn",
       "gloss_en": "full",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "滿"
     },
     {
       "headword": "空",
       "pinyin": "kōng",
       "gloss_en": "empty",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "空"
     },
     {
       "headword": "饱",
       "pinyin": "bǎo",
       "gloss_en": "full (from eating)",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "飽"
     },
     {
       "headword": "脏",
       "pinyin": "zāng",
       "gloss_en": "dirty",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "髒"
     },
     {
       "headword": "湿",
       "pinyin": "shī",
       "gloss_en": "wet",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "溼"
     },
     {
       "headword": "笑话",
       "pinyin": "xiàohua",
       "gloss_en": "joke",
-      "hsk": 2
+      "hsk": 2,
+      "headword_trad": "笑話"
     },
     {
       "headword": "同事",
       "pinyin": "tóngshì",
       "gloss_en": "colleague",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "同事"
     },
     {
       "headword": "同学",
       "pinyin": "tóngxué",
       "gloss_en": "classmate",
-      "hsk": 2
+      "hsk": 2,
+      "headword_trad": "同學"
     },
     {
       "headword": "经理",
       "pinyin": "jīnglǐ",
       "gloss_en": "manager",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "經理"
     },
     {
       "headword": "护士",
       "pinyin": "hùshi",
       "gloss_en": "nurse",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "護士"
     },
     {
       "headword": "司机",
       "pinyin": "sījī",
       "gloss_en": "driver",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "司機"
     },
     {
       "headword": "服务员",
       "pinyin": "fúwùyuán",
       "gloss_en": "waiter, attendant",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "服務員"
     },
     {
       "headword": "校长",
       "pinyin": "xiàozhǎng",
       "gloss_en": "headteacher",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "校長"
     },
     {
       "headword": "词典",
       "pinyin": "cídiǎn",
       "gloss_en": "dictionary",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "詞典"
     },
     {
       "headword": "铅笔",
       "pinyin": "qiānbǐ",
       "gloss_en": "pencil",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "鉛筆"
     },
     {
       "headword": "黑板",
       "pinyin": "hēibǎn",
       "gloss_en": "blackboard",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "黑板"
     },
     {
       "headword": "作业",
       "pinyin": "zuòyè",
       "gloss_en": "homework",
-      "hsk": 2
+      "hsk": 2,
+      "headword_trad": "作業"
     },
     {
       "headword": "考试",
       "pinyin": "kǎoshì",
       "gloss_en": "exam; to sit an exam",
-      "hsk": 2
+      "hsk": 2,
+      "headword_trad": "考試"
     },
     {
       "headword": "成绩",
       "pinyin": "chéngjì",
       "gloss_en": "result, grade",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "成績"
     },
     {
       "headword": "水平",
       "pinyin": "shuǐpíng",
       "gloss_en": "level, standard",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "水平"
     },
     {
       "headword": "努力",
       "pinyin": "nǔlì",
       "gloss_en": "to work hard",
-      "hsk": 2
+      "hsk": 2,
+      "headword_trad": "努力"
     },
     {
       "headword": "帮忙",
       "pinyin": "bāngmáng",
       "gloss_en": "to help out",
-      "hsk": 2
+      "hsk": 2,
+      "headword_trad": "幫忙"
     },
     {
       "headword": "关心",
       "pinyin": "guānxīn",
       "gloss_en": "to care about",
-      "hsk": 2
+      "hsk": 2,
+      "headword_trad": "關心"
     },
     {
       "headword": "感谢",
       "pinyin": "gǎnxiè",
       "gloss_en": "to thank",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "感謝"
     },
     {
       "headword": "生活",
       "pinyin": "shēnghuó",
       "gloss_en": "life; to live",
-      "hsk": 2
+      "hsk": 2,
+      "headword_trad": "生活"
     },
     {
       "headword": "结婚",
       "pinyin": "jiéhūn",
       "gloss_en": "to marry",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "結婚"
     },
     {
       "headword": "爱",
       "pinyin": "ài",
       "gloss_en": "to love",
-      "hsk": 2
+      "hsk": 2,
+      "headword_trad": "愛"
     },
     {
       "headword": "样子",
       "pinyin": "yàngzi",
       "gloss_en": "appearance, look",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "樣子"
     },
     {
       "headword": "意思",
       "pinyin": "yìsi",
       "gloss_en": "meaning",
-      "hsk": 2
+      "hsk": 2,
+      "headword_trad": "意思"
     },
     {
       "headword": "有意思",
       "pinyin": "yǒuyìsi",
       "gloss_en": "interesting",
-      "hsk": 2
+      "hsk": 2,
+      "headword_trad": "有意思"
     },
     {
       "headword": "好吃",
       "pinyin": "hǎochī",
       "gloss_en": "tasty",
-      "hsk": 2
+      "hsk": 2,
+      "headword_trad": "好吃"
     },
     {
       "headword": "好看",
       "pinyin": "hǎokàn",
       "gloss_en": "good-looking",
-      "hsk": 2
+      "hsk": 2,
+      "headword_trad": "好看"
     },
     {
       "headword": "好听",
       "pinyin": "hǎotīng",
       "gloss_en": "pleasant to hear",
-      "hsk": 2
+      "hsk": 2,
+      "headword_trad": "好聽"
     },
     {
       "headword": "讲",
       "pinyin": "jiǎng",
       "gloss_en": "to tell, to speak",
-      "hsk": 2
+      "hsk": 2,
+      "headword_trad": "講"
     },
     {
       "headword": "骑",
       "pinyin": "qí",
       "gloss_en": "to ride",
-      "hsk": 2
+      "hsk": 2,
+      "headword_trad": "騎"
     },
     {
       "headword": "站",
       "pinyin": "zhàn",
       "gloss_en": "to stand; station",
-      "hsk": 2
+      "hsk": 2,
+      "headword_trad": "站"
     },
     {
       "headword": "跳",
       "pinyin": "tiào",
       "gloss_en": "to jump",
-      "hsk": 2
+      "hsk": 2,
+      "headword_trad": "跳"
     },
     {
       "headword": "唱",
       "pinyin": "chàng",
       "gloss_en": "to sing",
-      "hsk": 2
+      "hsk": 2,
+      "headword_trad": "唱"
     },
     {
       "headword": "掉",
       "pinyin": "diào",
       "gloss_en": "to drop, to fall",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "掉"
     },
     {
       "headword": "拉",
       "pinyin": "lā",
       "gloss_en": "to pull",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "拉"
     },
     {
       "headword": "推",
       "pinyin": "tuī",
       "gloss_en": "to push",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "推"
     },
     {
       "headword": "抬",
       "pinyin": "tái",
       "gloss_en": "to lift",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "抬"
     },
     {
       "headword": "擦",
       "pinyin": "cā",
       "gloss_en": "to wipe",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "擦"
     },
     {
       "headword": "刷牙",
       "pinyin": "shuāyá",
       "gloss_en": "to brush one's teeth",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "刷牙"
     },
     {
       "headword": "脸",
       "pinyin": "liǎn",
       "gloss_en": "face",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "臉"
     },
     {
       "headword": "眼睛",
       "pinyin": "yǎnjing",
       "gloss_en": "eye",
-      "hsk": 2
+      "hsk": 2,
+      "headword_trad": "眼睛"
     },
     {
       "headword": "耳朵",
       "pinyin": "ěrduo",
       "gloss_en": "ear",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "耳朵"
     },
     {
       "headword": "嘴",
       "pinyin": "zuǐ",
       "gloss_en": "mouth",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "嘴"
     },
     {
       "headword": "脚",
       "pinyin": "jiǎo",
       "gloss_en": "foot",
-      "hsk": 3
+      "hsk": 3,
+      "headword_trad": "腳"
     },
     {
       "headword": "身体",
       "pinyin": "shēntǐ",
       "gloss_en": "body; health",
-      "hsk": 2
+      "hsk": 2,
+      "headword_trad": "身體"
     },
     {
       "headword": "天",
       "pinyin": "tiān",
       "gloss_en": "day; sky",
-      "hsk": 1
+      "hsk": 1,
+      "headword_trad": "天"
     }
   ],
   "personal": [

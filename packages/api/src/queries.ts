@@ -155,6 +155,53 @@ export async function conceptIdsForUtterance(db: Db, utteranceId: number): Promi
   return rows.map((r) => r.concept_id);
 }
 
+export interface UtteranceWord {
+  conceptId: number;
+  headword: string;
+  headwordTrad: string;
+  pinyin: string;
+  glossEn: string;
+  /** Has a card in this modality. An unmet word can be missed but not forgotten. */
+  introduced: boolean;
+}
+
+/** The words of a sentence in spoken order, each once. */
+export async function loadUtteranceWords(
+  db: Db,
+  utteranceId: number,
+  modality: Modality,
+): Promise<UtteranceWord[]> {
+  const rows = await db.all<{
+    id: number;
+    headword: string;
+    headword_trad: string;
+    pinyin: string;
+    gloss_en: string;
+    introduced: number;
+  }>(
+    `SELECT c.id, c.headword, c.headword_trad, c.pinyin, c.gloss_en,
+            EXISTS (
+              SELECT 1 FROM card k
+              WHERE k.concept_id = c.id AND k.modality = ? AND k.introduced_at IS NOT NULL
+            ) AS introduced
+     FROM utterance_concept uc
+     JOIN concept c ON c.id = uc.concept_id
+     WHERE uc.utterance_id = ?
+     GROUP BY c.id
+     ORDER BY min(uc.position)`,
+    modality,
+    utteranceId,
+  );
+  return rows.map((r) => ({
+    conceptId: r.id,
+    headword: r.headword,
+    headwordTrad: r.headword_trad,
+    pinyin: r.pinyin,
+    glossEn: r.gloss_en,
+    introduced: r.introduced === 1,
+  }));
+}
+
 // ── writes ──────────────────────────────────────────────────────────────────
 
 export async function saveCard(db: Db, card: Card): Promise<number> {

@@ -42,8 +42,19 @@ export interface Queue {
   total: number;
 }
 
+/** One word of a sentence, in spoken order. */
+export interface UtteranceWord {
+  conceptId: number;
+  headword: string;
+  headwordTrad: string;
+  pinyin: string;
+  glossEn: string;
+  /** False for a word that has not been taught yet — missing it is not a failure. */
+  introduced: boolean;
+}
+
 export type NextResponse =
-  | { type: 'review' | 'introduce'; concept: Concept; utterance: Utterance | null; unknownCount: number | null; dueAt: number | null; queue: Queue }
+  | { type: 'review' | 'introduce'; concept: Concept; utterance: Utterance | null; words: UtteranceWord[]; unknownCount: number | null; dueAt: number | null; queue: Queue }
   | {
       type: 'idle';
       reason: string;
@@ -58,6 +69,8 @@ export interface AnswerResponse {
   dueAt: number;
   intervalDays: number;
   retentionAtDue: number;
+  /** Other words a missed sentence was charged to. */
+  charged?: number[];
 }
 
 export interface Stats {
@@ -280,6 +293,8 @@ export const api = {
     exerciseType: string;
     /** Extra drilling beyond what is due; a correct answer will not move the card. */
     practice?: boolean;
+    /** After a miss: the words that were lost. Empty means "could not say". */
+    missed?: number[];
     outcome:
       | { kind: 'commit'; gotIt: boolean; replays: number; latencyMs: number | null; committedBeforeReveal: boolean }
       | { kind: 'auto'; correct: boolean; replays: number; latencyMs: number | null };

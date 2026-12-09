@@ -10,10 +10,19 @@ See [`docs/design.md`](docs/design.md) for the architecture, data model, and pha
 
 ## Status
 
-Phase 0 complete — audio-first premise validated by native review, language variety
-settled (Taiwan), corpus at HSK1 completeness. No app code yet, on purpose.
+In daily-use shape. Listening drill with first exposure, tone drills, pinyin dictation,
+three graded multiple-choice exercises, practice mode, shadow speaking with local
+per-syllable scoring, and family capture.
 
-**151 concepts · 212 sentences · 1,696 clips · 24 exercise prototypes**
+**503 words · 1,106 sentences · 8 clips per sentence (2 zh-TW + 2 zh-CN voices × 2 speeds)**
+
+Two rules shape what the drill serves, both taken from the event log rather than from
+taste (see `packages/core/src/selection.ts` and `grading.ts`):
+
+- **New words arrive in the order that unlocks sentences.** The next word is the one
+  that completes the most sentences made of words already met.
+- **A missed sentence is charged to the word that was lost.** After "Missed it", tap the
+  word(s) you did not catch; only those come back sooner.
 
 ## Study
 
@@ -117,6 +126,7 @@ then drill with the keyboard:
 |---|---|
 | `Space` | replay |
 | `1` / `2` | missed it / got it |
+| `1`–`9` | after a miss: mark the word(s) you lost |
 | `Enter` | next, or accept a new word |
 | `1`–`4` | tone, in the Tones drill |
 
@@ -148,7 +158,7 @@ pipeline/      offline content pipeline
   expand_hsk1.py      one-off vocabulary expansion
   data/               seed vocabulary, sentences, minimal pairs, grammar pairs
   out/                generated audio and pages (gitignored)
-packages/      the app — schema, core, api, web (not yet created)
+packages/      the app — schema, core, api, web
 data/          local SQLite database (gitignored)
 ```
 

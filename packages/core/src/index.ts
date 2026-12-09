@@ -17,3 +17,4 @@ export * from './daily.ts';
 export * from './dictation.ts';
 export * from './practice.ts';
 export * from './choices.ts';
+export * from './replay.ts';

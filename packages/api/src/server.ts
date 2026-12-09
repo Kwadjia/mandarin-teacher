@@ -21,7 +21,9 @@ import { createApp } from './app.ts';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO = resolve(HERE, '../../..');
-const DB_PATH = join(REPO, 'data', 'mandarin.db');
+// Overridable so a change can be tried against a copy. Verification scripts once posted
+// 59 reps into the real log (see rebuild-cards.ts); the fix is to never need to.
+const DB_PATH = process.env.MT_DB ?? join(REPO, 'data', 'mandarin.db');
 const AUDIO_DIR = join(REPO, 'pipeline', 'out', 'day0');
 const PORT = Number(process.env.PORT ?? 8787);
 

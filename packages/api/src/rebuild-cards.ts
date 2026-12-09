@@ -18,6 +18,11 @@
  * heuristic rather than a guarantee, so the counts are printed before anything is
  * written and nothing happens without --yes.
  *
+ * Second rule, added once the log showed what sentence drilling had been doing: a
+ * Listen & Commit miss from before misses were attributed to a word is not held against
+ * the target when the sentence contained a word that had not been taught yet. The rule
+ * and its reasoning live in core/replay.ts, where they are tested.
+ *
  * Known limitation: practice reps are replayed as ordinary reviews, because whether a
  * rep was practice is not recorded in the event. That over-advances a few cards
  * slightly. It is still far closer to the truth than leaving five injected failures in.
@@ -27,7 +32,7 @@ import { existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { NodeDb } from '@mt/schema/node';
-import { newCard, review, type Grade, type Modality } from '@mt/core';
+import { replayReps, type Grade, type Modality } from '@mt/core';
 
 const DB_PATH = join(
   resolve(dirname(fileURLToPath(import.meta.url)), '../../..'),
@@ -44,7 +49,8 @@ const db = new NodeDb(DB_PATH);
 
 const rows = db.raw
   .prepare(
-    `SELECT concept_id, modality, result, ts, session_id
+    `SELECT concept_id, modality, result, ts, session_id, exercise_type, utterance_id,
+            json_extract(payload, '$.attributed') IS NOT NULL AS attributed
      FROM event
      WHERE kind = 'review' AND concept_id IS NOT NULL AND modality IS NOT NULL
        AND result IS NOT NULL
@@ -56,6 +62,9 @@ const rows = db.raw
   result: Grade;
   ts: number;
   session_id: number | null;
+  exercise_type: string | null;
+  utterance_id: number | null;
+  attributed: number;
 }[];
 
 const kept = rows.filter((r) => r.session_id !== null);
@@ -74,20 +83,35 @@ console.log(`  ${kept.length} from the app — replayed`);
 console.log(`  ${dropped} with no session (tooling) — discarded`);
 console.log(`  ${affected.size} cards affected`);
 
+const utteranceConcepts = new Map<number, number[]>();
+for (const r of db.raw
+  .prepare('SELECT utterance_id, concept_id FROM utterance_concept')
+  .all() as { utterance_id: number; concept_id: number }[]) {
+  const list = utteranceConcepts.get(r.utterance_id) ?? [];
+  list.push(r.concept_id);
+  utteranceConcepts.set(r.utterance_id, list);
+}
+
+const result = replayReps(
+  kept.map((r) => ({
+    conceptId: r.concept_id,
+    modality: r.modality,
+    grade: r.result,
+    ts: r.ts,
+    exerciseType: r.exercise_type,
+    utteranceId: r.utterance_id,
+    attributed: r.attributed === 1,
+  })),
+  utteranceConcepts,
+);
+console.log(
+  `  ${result.excused} sentence misses excused — the sentence held a word not yet taught`,
+);
+
 if (!process.argv.includes('--yes')) {
   console.log('\nDry run. Re-run with --yes to rebuild.');
   db.close();
   process.exit(0);
-}
-
-// Replay in order. A card is introduced by its first rep, exactly as in normal use.
-const cards = new Map<string, ReturnType<typeof newCard>>();
-for (const r of kept) {
-  const key = `${r.concept_id}:${r.modality}`;
-  const at = new Date(r.ts);
-  const before = cards.get(key) ?? newCard(r.concept_id, r.modality, at);
-  const after = review(before, r.result, at).card;
-  cards.set(key, { ...after, introducedAt: before.introducedAt ?? r.ts });
 }
 
 const upsert = db.raw.prepare(
@@ -100,7 +124,7 @@ const upsert = db.raw.prepare(
 );
 
 db.raw.exec('BEGIN');
-for (const card of cards.values()) {
+for (const card of result.cards) {
   upsert.run(
     card.conceptId,
     card.modality,
@@ -111,6 +135,6 @@ for (const card of cards.values()) {
 }
 db.raw.exec('COMMIT');
 
-console.log(`\nRebuilt ${cards.size} cards from ${kept.length} real reps.`);
+console.log(`\nRebuilt ${result.cards.length} cards from ${result.replayed} reps.`);
 console.log('The event log is untouched — the discarded reps are still recorded.');
 db.close();

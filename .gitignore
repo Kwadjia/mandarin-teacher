@@ -20,6 +20,7 @@ dist/
 # append-only text file it versions cleanly (see packages/schema/src/history.ts).
 !data/history.jsonl
 data/certs/
+data/backups/
 data/*.db
 data/*.db-wal
 data/*.db-shm

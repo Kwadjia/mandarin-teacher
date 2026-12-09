@@ -38,6 +38,26 @@ export function Drill({ sessionId, onAnswered }: Props) {
   /** Concepts already served this practice run, so it cycles instead of repeating. */
   const served = useRef(new Set<number>());
   const [countdown, setCountdown] = useState<number | null>(null);
+  /**
+   * A miss that has been committed but not yet sent.
+   *
+   * "Missed it" is the commitment, made before anything is shown. The request waits
+   * until the learner moves on, so it can carry which words were lost — a missed
+   * sentence used to be charged to the target word whichever word caused it. Replays
+   * and latency are frozen here, at the moment of commitment, so listening again
+   * after the reveal cannot change what is reported.
+   */
+  const pendingMiss = useRef<{
+    conceptId: number;
+    utteranceId: number | null;
+    audioId: number | null;
+    replays: number;
+    latencyMs: number | null;
+    practice: boolean;
+  } | null>(null);
+  const [missed, setMissed] = useState<Set<number>>(new Set());
+  const missedRef = useRef(missed);
+  missedRef.current = missed;
   const clip = useRef(
     null as ReturnType<typeof pickClip>,
   );
@@ -53,6 +73,7 @@ export function Drill({ sessionId, onAnswered }: Props) {
       setItem(next);
       setResult(null);
       setGotIt(null);
+      setMissed(new Set());
       audio.reset();
       if (next.type === 'idle') {
         clip.current = null;
@@ -121,8 +142,20 @@ export function Drill({ sessionId, onAnswered }: Props) {
   const commit = useCallback(
     async (understood: boolean) => {
       if (!item || item.type === 'idle' || busy) return;
-      setBusy(true);
       setGotIt(understood);
+      if (!understood) {
+        pendingMiss.current = {
+          conceptId: item.concept.id,
+          utteranceId: item.utterance?.id ?? null,
+          audioId: clip.current?.id ?? null,
+          replays: audio.replays,
+          latencyMs: audio.latencySince(),
+          practice,
+        };
+        setPhase('revealed');
+        return;
+      }
+      setBusy(true);
       try {
         const res = await api.answer({
           sessionId,
@@ -151,8 +184,61 @@ export function Drill({ sessionId, onAnswered }: Props) {
         setBusy(false);
       }
     },
-    [item, busy, sessionId, audio, onAnswered],
+    [item, busy, sessionId, audio, onAnswered, practice],
   );
+
+  /** Send a waiting miss, with whichever words were picked. Safe to call when none is. */
+  const flushMiss = useCallback(async () => {
+    const p = pendingMiss.current;
+    if (!p) return;
+    pendingMiss.current = null;
+    await api.answer({
+      sessionId,
+      conceptId: p.conceptId,
+      utteranceId: p.utteranceId,
+      audioId: p.audioId,
+      exerciseType: 'listen-commit',
+      practice: p.practice,
+      missed: [...missedRef.current],
+      outcome: {
+        kind: 'commit',
+        gotIt: false,
+        replays: p.replays,
+        latencyMs: p.latencyMs,
+        committedBeforeReveal: true,
+      },
+    });
+    setReps((n) => n + 1);
+    onAnswered?.();
+  }, [sessionId, onAnswered]);
+
+  const flushRef = useRef(flushMiss);
+  flushRef.current = flushMiss;
+
+  // Leaving the screen with a miss still waiting must not lose the rep.
+  useEffect(() => () => void flushRef.current().catch(() => {}), []);
+
+  const advance = useCallback(async () => {
+    if (busy) return;
+    try {
+      setBusy(true);
+      await flushMiss();
+    } catch (e) {
+      setError((e as Error).message);
+      setBusy(false);
+      return;
+    }
+    await load();
+  }, [busy, flushMiss, load]);
+
+  const toggleMissed = useCallback((conceptId: number) => {
+    setMissed((prev) => {
+      const next = new Set(prev);
+      if (next.has(conceptId)) next.delete(conceptId);
+      else next.add(conceptId);
+      return next;
+    });
+  }, []);
 
   /**
    * Accepting a newly introduced word. Sent with no latency so the server grades it
@@ -201,12 +287,17 @@ export function Drill({ sessionId, onAnswered }: Props) {
       } else if (phase === 'introducing') {
         if (e.key === 'Enter') void acceptIntroduction();
       } else if (phase === 'revealed') {
-        if (e.key === 'Enter') void load();
+        if (e.key === 'Enter') void advance();
+        // After a miss, the number keys pick the words that were lost.
+        if (gotIt === false && item && item.type !== 'idle' && /^[1-9]$/.test(e.key)) {
+          const w = item.words[Number(e.key) - 1];
+          if (w) toggleMissed(w.conceptId);
+        }
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [phase, replay, commit, acceptIntroduction, load]);
+  }, [phase, replay, commit, acceptIntroduction, advance, gotIt, item, toggleMissed]);
 
   if (error) {
     return (
@@ -391,17 +482,52 @@ export function Drill({ sessionId, onAnswered }: Props) {
             </>
           )}
 
-          <p className="mt-6 text-sm text-stone-500">
-            target word{' '}
-            <b className="text-stone-700 dark:text-stone-300">{concept.headwordTrad}</b>{' '}
-            {concept.pinyin} — {concept.glossEn}
-          </p>
+          {gotIt === false && item.words.length > 0 ? (
+            <div className="mt-6">
+              <p className="label">Which word did you lose?</p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {item.words.map((w, i) => {
+                  const on = missed.has(w.conceptId);
+                  return (
+                    <button
+                      key={w.conceptId}
+                      onClick={() => toggleMissed(w.conceptId)}
+                      aria-pressed={on}
+                      className={
+                        'rounded-lg border px-3 py-2 text-left transition ' +
+                        (on
+                          ? 'border-rose-500 bg-rose-500/25 ring-1 ring-rose-500'
+                          : 'border-stone-200 hover:border-stone-400 dark:border-stone-800 dark:hover:border-stone-600')
+                      }
+                    >
+                      <span className="text-xs text-stone-400">{i + 1}</span>{' '}
+                      <span className="text-xl">{w.headwordTrad}</span>{' '}
+                      <span className="text-sm text-stone-500">{w.pinyin}</span>
+                      <span className="block text-xs text-stone-500">
+                        {w.glossEn}
+                        {!w.introduced && ' · not taught yet'}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+              <p className="mt-2 text-xs text-stone-500">
+                Only the words you pick come back sooner. Pick none if you could not say.
+              </p>
+            </div>
+          ) : (
+            <p className="mt-6 text-sm text-stone-500">
+              target word{' '}
+              <b className="text-stone-700 dark:text-stone-300">{concept.headwordTrad}</b>{' '}
+              {concept.pinyin} — {concept.glossEn}
+            </p>
+          )}
 
           <div className="mt-6 flex items-center gap-3">
             <button className="btn" onClick={replay}>
               ▶ Again
             </button>
-            <button className="btn btn-primary" onClick={() => void load()}>
+            <button className="btn btn-primary" disabled={busy} onClick={() => void advance()}>
               Next →
             </button>
             {clip.current && (
@@ -410,6 +536,11 @@ export function Drill({ sessionId, onAnswered }: Props) {
           </div>
           <p className="hint mt-3">
             <kbd>Enter</kbd> next · <kbd>Space</kbd> replay
+            {gotIt === false && item.words.length > 0 && (
+              <>
+                {' '}· <kbd>1</kbd>–<kbd>{Math.min(9, item.words.length)}</kbd> mark a word
+              </>
+            )}
           </p>
         </div>
       )}

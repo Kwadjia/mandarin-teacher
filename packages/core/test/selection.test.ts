@@ -8,6 +8,7 @@ import {
   nextAction,
   pickUtterance,
   review,
+  unlockCounts,
   type Card,
   type Concept,
   type UtteranceRef,
@@ -190,6 +191,43 @@ describe('introductionQueue', () => {
       prerequisites,
     });
     expect(unblocked.map((s) => s.concept.id)).toEqual([2]);
+  });
+
+  // The log's lesson: nouns were introduced before the glue words around them, so
+  // there was nothing comprehensible to drill them in.
+  it('prefers the word that completes the most sentences, even over personal vocabulary', () => {
+    const q = introductionQueue({
+      concepts: [concept(1, { source: 'personal' }), concept(2), concept(3)],
+      cards: [met(10, 0), met(11, 0)],
+      modality: 'listen',
+      utteranceCount: counts,
+      utterances: [
+        utt(100, [2, 10]),
+        utt(101, [2, 11]),
+        utt(102, [2, 10, 11]),
+        utt(103, [3, 10]),
+        utt(104, [1, 2, 3]), // three unmet words: completes nothing yet
+      ],
+    });
+    expect(q[0]?.concept.id).toBe(2);
+  });
+
+  it('counts only sentences where the word is the single one still unmet', () => {
+    const n = unlockCounts(
+      [utt(100, [2, 10]), utt(101, [2, 3]), utt(102, [3, 10, 10]), utt(103, [10])],
+      new Set([10]),
+    );
+    expect([...n]).toEqual([[2, 1], [3, 1]]);
+  });
+
+  it('falls back to the other weights when no sentences are supplied', () => {
+    const q = introductionQueue({
+      concepts: [concept(1), concept(2, { source: 'personal' })],
+      cards: [met(10, 0)],
+      modality: 'listen',
+      utteranceCount: counts,
+    });
+    expect(q[0]?.concept.id).toBe(2);
   });
 
   it('is deterministic for equal scores', () => {

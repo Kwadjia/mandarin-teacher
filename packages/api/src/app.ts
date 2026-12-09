@@ -14,6 +14,7 @@ import { Hono } from 'hono';
 import type { Db } from '@mt/schema';
 import { segment } from '@mt/schema';
 import {
+  attributeMiss,
   checkDictation,
   choices,
   gradeAuto,
@@ -330,6 +331,7 @@ export function createApp({
         wasDue: card.dueAt <= at.getTime(),
         concept,
         utterance: pick ? await q.loadUtteranceDetail(db, pick.utterance.id) : null,
+        words: pick ? await q.loadUtteranceWords(db, pick.utterance.id, modality) : [],
         unknownCount: pick?.unknownCount ?? null,
         dueAt: card.dueAt,
         queue: {
@@ -417,6 +419,8 @@ export function createApp({
       type: action.type,
       concept,
       utterance,
+      // The sentence word by word, so a miss can be charged to the word that was lost.
+      words: action.pick ? await q.loadUtteranceWords(db, action.pick.utterance.id, modality) : [],
       unknownCount: action.pick?.unknownCount ?? null,
       dueAt: action.type === 'review' ? action.card.dueAt : null,
       queue,
@@ -437,6 +441,11 @@ export function createApp({
       outcome: Outcome;
       /** Extra drilling beyond what is due — see practice.ts for the scheduling rule. */
       practice?: boolean;
+      /**
+       * After a missed sentence: the words the learner says they lost. The miss is
+       * charged to those rather than to the target — see `attributeMiss`.
+       */
+      missed?: number[];
     };
 
     if (typeof body.conceptId !== 'number' || !body.outcome?.kind) {
@@ -445,11 +454,28 @@ export function createApp({
 
     const modality: Modality = body.modality ?? 'listen';
     const at = now();
-    const grade = toGrade(body.outcome);
+    const cards = await q.loadCards(db, modality);
+    const sentenceIds = body.utteranceId
+      ? await q.conceptIdsForUtterance(db, body.utteranceId)
+      : [];
 
-    const existing = (await q.loadCards(db, modality)).find(
-      (k) => k.conceptId === body.conceptId,
-    );
+    // A missed sentence is charged to the words that were lost, when the learner says
+    // which. Decided here like every other grade: the client reports the words, the
+    // server decides what that is worth.
+    const miss =
+      body.outcome.kind === 'commit' && !body.outcome.gotIt
+        ? attributeMiss({
+            targetId: body.conceptId,
+            sentenceConceptIds: sentenceIds,
+            missedIds: Array.isArray(body.missed) ? body.missed.filter(Number.isFinite) : [],
+            introducedIds: new Set(
+              cards.filter((k) => k.introducedAt !== null).map((k) => k.conceptId),
+            ),
+          })
+        : null;
+    const grade = miss ? miss.grades.get(body.conceptId)! : toGrade(body.outcome);
+
+    const existing = cards.find((k) => k.conceptId === body.conceptId);
     const before = existing ?? newCard(body.conceptId, modality, at);
     const result = review(before, grade, at);
 
@@ -490,17 +516,56 @@ export function createApp({
       latencyMs,
       replays,
       committedBeforeReveal: committed,
-      payload: body.outcome.kind === 'dictation' ? body.outcome : undefined,
+      payload:
+        body.outcome.kind === 'dictation'
+          ? body.outcome
+          : miss
+            ? // `attributed` is present on every miss logged from here on, true or
+              // false. Its absence is how a rebuild recognises a legacy miss, which
+              // never recorded what was lost (core/replay.ts).
+              {
+                attributed: miss.attributed,
+                missed: [...miss.grades.keys()].filter((id) => id !== body.conceptId),
+                missedTarget: miss.grades.get(body.conceptId) === 'again' && miss.attributed,
+                unmetMissed: miss.unmetMissed,
+              }
+            : undefined,
     });
+
+    // The other words the miss was charged to. Failing is evidence whenever it happens,
+    // so these move even in practice. Flagged as not committed before the reveal,
+    // because they were chosen after it — the honest label for a later analysis.
+    const charged = new Set<number>();
+    if (miss) {
+      for (const [id, g] of miss.grades) {
+        if (id === body.conceptId) continue;
+        const card = cards.find((k) => k.conceptId === id);
+        if (!card) continue;
+        charged.add(id);
+        const chargedCardId = await q.saveCard(db, review(card, g, at).card);
+        await q.insertEvent(db, {
+          ts: at.getTime(),
+          sessionId: body.sessionId ?? null,
+          kind: 'review',
+          conceptId: id,
+          cardId: chargedCardId,
+          utteranceId: body.utteranceId ?? null,
+          audioId: body.audioId ?? null,
+          modality,
+          exerciseType: body.exerciseType,
+          result: g,
+          committedBeforeReveal: false,
+          payload: { attributed: true, chargedFrom: body.conceptId },
+        });
+      }
+    }
 
     // Every other concept in the sentence was heard too. Logged as `exposure`, which
     // is counted and reported but deliberately does not drive FSRS — mixing
     // incidental exposure into a scheduler that assumes discrete scheduled reviews
     // is how these systems quietly break (docs/design.md §3).
     if (body.utteranceId) {
-      const others = (await q.conceptIdsForUtterance(db, body.utteranceId)).filter(
-        (id) => id !== body.conceptId,
-      );
+      const others = sentenceIds.filter((id) => id !== body.conceptId && !charged.has(id));
       for (const id of new Set(others)) {
         await q.insertEvent(db, {
           ts: at.getTime(),
@@ -519,6 +584,7 @@ export function createApp({
       dueAt: result.card.dueAt,
       intervalDays: Math.round((result.intervalMs / 86_400_000) * 10) / 10,
       retentionAtDue: Math.round(result.retentionAtDue * 100) / 100,
+      charged: [...charged],
     });
   });
 

@@ -353,3 +353,100 @@ describe('capture handles both directions', () => {
     assert.equal(row.raw_text, 'how do I say goodnight');
   });
 });
+
+describe('charging a missed sentence to the word that was lost', () => {
+  const idOf = (headword: string) =>
+    (db.raw.prepare('SELECT id FROM concept WHERE headword = ?').get(headword) as { id: number }).id;
+  let baby: number;
+  let le: number;
+  let u1: number;
+
+  before(async () => {
+    baby = idOf('宝宝');
+    le = idOf('了');
+    u1 = (db.raw.prepare("SELECT id FROM utterance WHERE hanzi = '宝宝睡觉了。'").get() as { id: number }).id;
+    // Both words need a card before a miss can land on them.
+    for (const conceptId of [baby, le]) {
+      await post('/api/answer', {
+        conceptId,
+        utteranceId: u1,
+        exerciseType: 'first-exposure',
+        outcome: { kind: 'commit', gotIt: true, replays: 0, latencyMs: null },
+      });
+    }
+  });
+
+  it('sends the sentence word by word with the next item', async () => {
+    const words = (await get('/api/next?mode=practice')).body.words;
+    assert.ok(Array.isArray(words) && words.length > 0);
+    assert.ok(words.every((w: any) => typeof w.conceptId === 'number' && typeof w.introduced === 'boolean'));
+  });
+
+  it('grades the picked word again and moves the target on as hard', async () => {
+    const { body } = await post('/api/answer', {
+      conceptId: baby,
+      utteranceId: u1,
+      exerciseType: 'listen-commit',
+      outcome: { kind: 'commit', gotIt: false, replays: 1, latencyMs: 4000 },
+      missed: [le],
+    });
+    assert.equal(body.grade, 'hard');
+    assert.deepEqual(body.charged, [le]);
+
+    const charged = db.raw
+      .prepare(
+        `SELECT result, committed_before_reveal AS cbr, payload FROM event
+         WHERE concept_id = ? AND kind = 'review' ORDER BY id DESC LIMIT 1`,
+      )
+      .get(le) as { result: string; cbr: number; payload: string };
+    assert.equal(charged.result, 'again');
+    assert.equal(charged.cbr, 0); // chosen after the reveal, and labelled as such
+    assert.equal(JSON.parse(charged.payload).chargedFrom, baby);
+
+    const target = db.raw
+      .prepare(
+        `SELECT payload FROM event WHERE concept_id = ? AND kind = 'review' ORDER BY id DESC LIMIT 1`,
+      )
+      .get(baby) as { payload: string };
+    assert.equal(JSON.parse(target.payload).attributed, true);
+  });
+
+  it('does not log the charged word as a mere exposure as well', async () => {
+    const before = (db.raw.prepare("SELECT count(*) AS n FROM event WHERE kind = 'exposure' AND concept_id = ?").get(le) as { n: number }).n;
+    await post('/api/answer', {
+      conceptId: baby,
+      utteranceId: u1,
+      exerciseType: 'listen-commit',
+      outcome: { kind: 'commit', gotIt: false, replays: 0, latencyMs: 3000 },
+      missed: [le],
+    });
+    const after = (db.raw.prepare("SELECT count(*) AS n FROM event WHERE kind = 'exposure' AND concept_id = ?").get(le) as { n: number }).n;
+    assert.equal(after, before);
+  });
+
+  it('still charges the target when nothing is picked, and records that', async () => {
+    const { body } = await post('/api/answer', {
+      conceptId: baby,
+      utteranceId: u1,
+      exerciseType: 'listen-commit',
+      outcome: { kind: 'commit', gotIt: false, replays: 0, latencyMs: 3000 },
+    });
+    assert.equal(body.grade, 'again');
+    assert.deepEqual(body.charged, []);
+    const row = db.raw
+      .prepare(`SELECT payload FROM event WHERE concept_id = ? AND kind = 'review' ORDER BY id DESC LIMIT 1`)
+      .get(baby) as { payload: string };
+    assert.equal(JSON.parse(row.payload).attributed, false);
+  });
+
+  it('ignores a picked word that is not in the sentence', async () => {
+    const { body } = await post('/api/answer', {
+      conceptId: baby,
+      utteranceId: u1,
+      exerciseType: 'listen-commit',
+      outcome: { kind: 'commit', gotIt: false, replays: 0, latencyMs: 3000 },
+      missed: [999_999],
+    });
+    assert.equal(body.grade, 'again');
+  });
+});
