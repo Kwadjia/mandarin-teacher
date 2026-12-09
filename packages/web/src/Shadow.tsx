@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { api, type NextResponse, type ScoredSyllable, type SpeakResponse } from './api.ts';
 import { pickClip, useAudio, voiceLabel } from './useAudio.ts';
-import { useRecorder } from './useRecorder.ts';
+import { SILENT_PEAK, useRecorder } from './useRecorder.ts';
 
 /**
  * Shadowing: hear a native line, say it back, see how close you were.
@@ -108,6 +108,8 @@ interface Props {
 export function Shadow({ sessionId, onAnswered }: Props) {
   const [item, setItem] = useState<NextResponse | null>(null);
   const [phase, setPhase] = useState<Phase>('listen');
+  /** The last take was digital silence: nothing reached the browser from the mic. */
+  const [silent, setSilent] = useState(false);
   const [result, setResult] = useState<SpeakResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [available, setAvailable] = useState<boolean | null>(null);
@@ -183,13 +185,44 @@ export function Shadow({ sessionId, onAnswered }: Props) {
   // The recorder resolves asynchronously after stop(), so submission is driven by the
   // recording appearing rather than by the click that requested it.
   useEffect(() => {
-    if (rec.recording && phase === 'recording') void submit(rec.recording.blob);
+    if (!rec.recording || phase !== 'recording') return;
+    // Silence is a microphone problem, not an attempt. Say so here, with the device
+    // named, rather than uploading it to be scored as "no speech".
+    if (rec.recording.peak !== null && rec.recording.peak < SILENT_PEAK) {
+      setSilent(true);
+      setPhase('listen');
+      return;
+    }
+    void submit(rec.recording.blob);
   }, [rec.recording, phase, submit]);
 
   const startRecording = useCallback(() => {
+    setSilent(false);
+    // Clear the previous take first: this screen submits whenever a recording exists
+    // while recording, so a leftover one would be sent again the instant this starts.
+    rec.reset();
     setPhase('recording');
     void rec.start();
   }, [rec]);
+
+  const micPicker =
+    rec.devices.length > 1 ? (
+      <label className="mt-4 flex items-center gap-2 text-xs text-stone-500">
+        Microphone
+        <select
+          className="max-w-64 rounded border border-stone-300 bg-transparent px-2 py-1 dark:border-stone-700"
+          value={rec.deviceId ?? ''}
+          onChange={(e) => void rec.chooseDevice(e.target.value || null)}
+        >
+          <option value="">System default</option>
+          {rec.devices.map((d) => (
+            <option key={d.id} value={d.id}>
+              {d.label}
+            </option>
+          ))}
+        </select>
+      </label>
+    ) : null;
 
   // ── keyboard ──────────────────────────────────────────────────────────────
   useEffect(() => {
@@ -315,15 +348,38 @@ export function Shadow({ sessionId, onAnswered }: Props) {
                 Stop
               </button>
               <p className="mt-3 text-sm text-stone-500">recording — say the sentence</p>
+              {/* Proof the microphone hears anything at all, while there is still time
+                  to notice. Scaled so ordinary speech fills most of the bar. */}
+              <div className="mt-3 h-1.5 w-48 overflow-hidden rounded-full bg-stone-200 dark:bg-stone-800">
+                <div
+                  className="h-full bg-emerald-500 transition-[width] duration-75"
+                  style={{ width: `${Math.min(100, Math.round(Math.sqrt(rec.level) * 140))}%` }}
+                />
+              </div>
+              {rec.inputLabel && <p className="mt-2 text-xs text-stone-500">{rec.inputLabel}</p>}
             </>
           ) : (
             <>
+              {silent && (
+                <div className="mb-5 max-w-md rounded-lg border border-amber-700/40 bg-amber-700/5 p-3 text-sm">
+                  <p className="font-medium">No sound reached the browser.</p>
+                  <p className="mt-1 text-stone-500">
+                    That take was silence from{' '}
+                    <b className="text-stone-700 dark:text-stone-300">
+                      {rec.inputLabel ?? 'the microphone'}
+                    </b>
+                    . It was not sent or graded. Check it is not muted, or pick another
+                    microphone below.
+                  </p>
+                </div>
+              )}
               <button className="btn btn-primary px-8 py-3 text-lg" onClick={startRecording}>
                 ● Speak
               </button>
               <p className="hint mt-3">
                 <kbd>Space</kbd> replay · <kbd>Enter</kbd> record and stop
               </p>
+              {micPicker}
             </>
           )}
           <p className="mt-8 text-center text-xs text-stone-400 dark:text-stone-600">
